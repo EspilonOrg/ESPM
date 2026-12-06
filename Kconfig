@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: MIT
+menu "ESPM Module Loader"
+
+    config ESPM_VERIFY_ENABLE
+        bool "Enable HMAC-SHA256 module verification"
+        default y
+        help
+            Verify module integrity before loading using HMAC-SHA256.
+
+    config ESPM_MAX_MODULES
+        int "Maximum simultaneous modules"
+        range 1 16
+        default 8
+        help
+            Controls ESPM_REGISTRY_MAX in espm_types.h at build time.
+            Changing this also adjusts the watchdog slot count.
+
+    config ESPM_MAX_CODE_SIZE
+        int "Max code section size per module (bytes)"
+        range 4096 131072
+        default 65536
+        help
+            Controls ESPM_MAX_CODE_SIZE in espm_types.h.
+            Modules exceeding this limit are rejected at load time.
+
+    config ESPM_MAX_DATA_SIZE
+        int "Max data section size per module (bytes)"
+        range 1024 65536
+        default 32768
+        help
+            Controls ESPM_MAX_DATA_SIZE in espm_types.h.
+
+    config ESPM_WATCHDOG_CHECK_MS
+        int "Watchdog check interval (ms)"
+        range 100 60000
+        default 500
+        help
+            Controls the watchdog task tick period in espm_watchdog.c.
+
+    config ESPM_PERSIST_ENABLE
+        bool "Enable persistent module storage (NVS)"
+        default n
+
+    config ESPM_STORE_ENABLE
+        bool "Enable SPIFFS persistent store (certs + offline buffer)"
+        default n
+        help
+            Mount a dedicated SPIFFS partition for TLS certificate storage
+            (AES-256-CBC encrypted private keys) and an offline data ring
+            buffer for data captured while the C2 is unreachable.
+            Requires a 'store' partition of type spiffs in partitions.csv.
+
+    config ESPM_STORE_MAX_FILES
+        int "Max simultaneously open files in store"
+        depends on ESPM_STORE_ENABLE
+        default 16
+        range 4 64
+
+    config ESPM_BUF_MAX_ENTRIES
+        int "Max offline buffer entries"
+        depends on ESPM_STORE_ENABLE
+        default 64
+        range 8 256
+        help
+            When full, the oldest entry is evicted (FIFO eviction).
+
+    config ESPM_BUF_MAX_PAYLOAD
+        int "Max payload size per buffer entry (bytes)"
+        depends on ESPM_STORE_ENABLE
+        default 8192
+        range 256 65536
+
+    config ESPM_MODULE_TASK_PRIO_MAX
+        int "Highest priority a task made with task_create gets (ceiling)"
+        range 1 7
+        default 4
+        help
+            task_create() LOWERS the priority a module asks for to this value; it does not refuse
+            the request (a module that asks for 6 runs at this value, one that asks for 2 runs at 2).
+            Keep the firmware's own control tasks (the communication task, the command worker) ABOVE
+            this value: a module task that loops, or floods the link, then cannot starve the channel
+            that stops it. The ceiling stays below 8, the priority of the watchdog and of espm_reap.
+            It applies to the main task of a module as well: espm_load_config_t.priority is lowered
+            to this value when the module is loaded, not refused, and this value is the default.
+
+endmenu

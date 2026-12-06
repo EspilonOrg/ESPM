@@ -1,0 +1,33 @@
+# ESP-IDF build artifacts
+build/
+dist/
+sdkconfig
+sdkconfig.old
+sdkconfig.ci*
+dependencies.lock
+managed_components/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# Compiled objects
+*.o
+*.a
+*.elf
+*.bin
+*.map
+*.d
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~

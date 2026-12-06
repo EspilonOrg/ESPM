@@ -1,0 +1,16 @@
+espm.h: "espm_module.h"
+espm_buffer.h: "espm_types.h" <stdint.h> <stddef.h>
+espm_certs.h: "espm_types.h" <stddef.h> <stdbool.h> <stdint.h>
+espm_hw.h: <stdint.h> <stdbool.h> <stddef.h>
+espm_loader.h: "espm_types.h"
+espm_module.h: <stdint.h> <stddef.h> <stdbool.h>
+espm_panic.h:
+espm_persist.h: "espm_types.h"
+espm_registry.h: "espm_types.h" "espm_module.h" "freertos/FreeRTOS.h" "freertos/task.h"
+espm_reloc.h: "espm_types.h"
+espm_store.h: "espm_types.h" <stddef.h> <stdbool.h>
+espm_syscall.h: "espm_module.h" "espm_types.h"
+espm_types.h: <stdint.h> <stddef.h> <stdbool.h>
+espm_validate.h: "espm_types.h"
+espm_verify.h: <stdint.h> <stddef.h> "espm_types.h"
+espm_watchdog.h: <stdint.h> <stdbool.h> "freertos/FreeRTOS.h" "freertos/task.h" "espm_types.h"

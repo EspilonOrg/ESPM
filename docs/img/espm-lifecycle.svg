@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" role="img" aria-label="Module lifecycle: receiving, verifying, relocating, running; invalid is rejected; mod_stop, watchdog timeout and panic end with IRAM zeroed">
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#1f2933" flood-opacity="0.14"/></filter><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
+<rect width="960" height="480" fill="#fffffd"/>
+<rect x="32" y="104" width="144" height="56" rx="8" fill="#ffffff" stroke="#2f8f5b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="104.0" y="127.5" font-size="15" text-anchor="middle" fill="#1f2933">Receiving</text>
+<text x="104.0" y="146.5" font-size="15" text-anchor="middle" fill="#1f2933">mod_chunk x N</text>
+<rect x="288" y="104" width="152" height="56" rx="8" fill="#ffffff" stroke="#2f8f5b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="364.0" y="127.5" font-size="15" text-anchor="middle" fill="#1f2933">Verifying</text>
+<text x="364.0" y="146.5" font-size="15" text-anchor="middle" fill="#1f2933">HMAC-SHA256</text>
+<rect x="544" y="104" width="144" height="56" rx="8" fill="#ffffff" stroke="#2f8f5b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="616.0" y="137.0" font-size="15" text-anchor="middle" fill="#1f2933">Relocating ELF</text>
+<rect x="728" y="104" width="176" height="56" rx="8" fill="#ffffff" stroke="#0099ff" stroke-width="1.5" filter="url(#sh)"/>
+<text x="816.0" y="127.5" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">Running</text>
+<text x="816.0" y="146.5" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">INIT + EXEC</text>
+<path d="M176,132 L288,132" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="191.8" y="119.5" width="80.4" height="25" rx="11" fill="#fefefe" stroke="#d0d7de" stroke-width="1"/>
+<text x="232" y="136.5" font-size="13" text-anchor="middle" fill="#52606d">mod_load</text>
+<path d="M440,132 L544,132" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="462.8" y="119.5" width="58.5" height="25" rx="11" fill="#fefefe" stroke="#d0d7de" stroke-width="1"/>
+<text x="492" y="136.5" font-size="13" text-anchor="middle" fill="#52606d">valid</text>
+<path d="M688,132 L728,132" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="288" y="248" width="152" height="56" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="364.0" y="281.0" font-size="15" text-anchor="middle" fill="#1f2933">rejected</text>
+<path d="M364,160 L364,248" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="327.4" y="191.5" width="73.1" height="25" rx="11" fill="#fefefe" stroke="#d0d7de" stroke-width="1"/>
+<text x="364" y="208.5" font-size="13" text-anchor="middle" fill="#52606d">invalid</text>
+<rect x="476" y="248" width="128" height="56" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="540.0" y="281.0" font-size="15" text-anchor="middle" fill="#1f2933">IRAM zeroed</text>
+<path d="M748,160 L748,188 L540,188 L540,248" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="614.8" y="175.5" width="58.5" height="25" rx="11" fill="#fefefe" stroke="#d0d7de" stroke-width="1"/>
+<text x="644" y="192.5" font-size="13" text-anchor="middle" fill="#52606d">panic</text>
+<rect x="832" y="248" width="96" height="56" rx="8" fill="#ffffff" stroke="#9aa4b2" stroke-width="1.5" filter="url(#sh)"/>
+<text x="880.0" y="281.0" font-size="15" text-anchor="middle" fill="#1f2933">Stopped</text>
+<path d="M880,160 L880,248" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="839.8" y="191.5" width="80.4" height="25" rx="11" fill="#fefefe" stroke="#d0d7de" stroke-width="1"/>
+<text x="880" y="208.5" font-size="13" text-anchor="middle" fill="#52606d">mod_stop</text>
+<rect x="726" y="352" width="128" height="56" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="790.0" y="385.0" font-size="15" text-anchor="middle" fill="#1f2933">IRAM zeroed</text>
+<path d="M790,160 L790,352" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="720.6" y="309.5" width="138.8" height="25" rx="11" fill="#fefefe" stroke="#d0d7de" stroke-width="1"/>
+<text x="790" y="326.5" font-size="13" text-anchor="middle" fill="#52606d">watchdog timeout</text>
+<path d="M880,304 L880,380 L854,380" fill="none" stroke="#52606d" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24" y="448" width="16" height="16" rx="4" fill="#e8f5ec" stroke="#2f8f5b" stroke-width="1.5"/>
+<text x="48" y="461" font-size="13" fill="#52606d">loading steps</text>
+<rect x="167" y="448" width="16" height="16" rx="4" fill="#e6f3ff" stroke="#0099ff" stroke-width="1.5"/>
+<text x="191" y="461" font-size="13" fill="#52606d">running</text>
+<rect x="268" y="448" width="16" height="16" rx="4" fill="#f3f5f8" stroke="#9aa4b2" stroke-width="1.5"/>
+<text x="292" y="461" font-size="13" fill="#52606d">stopped</text>
+<rect x="369" y="448" width="16" height="16" rx="4" fill="#fdeaea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="393" y="461" font-size="13" fill="#52606d">rejection, memory erased</text>
+</svg>

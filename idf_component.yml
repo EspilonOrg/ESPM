@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+version: "1.0.0"
+description: "Dynamic ELF module loader for ESP32 - runtime module injection into IRAM over an encrypted management channel"
+url: "https://github.com/EspilonOrg/ESPM"
+
+dependencies:
+  idf:
+    version: ">=5.0.0"
